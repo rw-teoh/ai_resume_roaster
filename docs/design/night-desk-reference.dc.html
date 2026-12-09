@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume Roaster Night Desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0e1116}
+a{color:#e9d9b4}a:hover{color:#fff}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+@keyframes lampOn{0%{opacity:0}12%{opacity:.7}18%{opacity:.15}30%{opacity:1}36%{opacity:.5}48%,100%{opacity:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-4deg) scale(1.05)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes slam{0%{opacity:0;transform:scale(2.8) rotate(-22deg)}60%{opacity:1;transform:scale(.92) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-9deg)}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translate(3px,4px)}60%{transform:translate(-2px,-1px)}}
+@keyframes blink{50%{opacity:.25}}
+.ink path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+.hand{font-family:Caveat,cursive;color:#b3180f;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 960px; overflow: hidden; background: #0e1116; color: #ece6d8; font-family: 'IBM Plex Sans', sans-serif">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 760px 700px at 42% 30%, rgba(255,205,130,.26), rgba(255,190,110,.08) 55%, rgba(0,0,0,0) 75%); animation: lampOn 1.6s linear both"></div>
+
+<header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 40px">
+<button onClick="{{ goHome }}" style="background: none; border: 0; color: #ece6d8; min-height: 44px; padding: 0; font-family: Newsreader, serif; font-size: 22px; font-style: italic">AI Resume Roaster</button>
+<nav style="display: flex; gap: 8px">
+<button onClick="{{ goHome }}" style="background: none; border: 0; color: #ece6d8; min-height: 44px; padding: 0 14px; font-size: 15px">New roast</button>
+<button onClick="{{ goReports }}" style="background: none; border: 0; color: #ece6d8; min-height: 44px; padding: 0 14px; font-size: 15px">My reports</button>
+<button onClick="{{ toggleSign }}" style="background: none; border: 1px solid #8c877a; border-radius: 2px; color: #ece6d8; min-height: 44px; padding: 0 18px; font-size: 15px">Sign in</button>
+</nav>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 56px; padding: 24px 40px 64px">
+<div style="flex: 0 1 300px; padding-top: 48px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: Newsreader, serif; font-weight: 400; font-size: 54px; line-height: 1.05">The editor is still up.</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #bdb7a8">Leave your resume under the lamp. It comes back covered in red ink, with every correction explained.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #bdb7a8">2 free roasts a day. No account needed.</p>
+</div>
+
+<section aria-label="Your resume" style="flex: 0 1 440px; background: #f1e9d6; color: #22242a; padding: 40px; min-height: 560px; box-sizing: border-box; box-shadow: 0 30px 70px rgba(0,0,0,.65); display: flex; flex-direction: column; gap: 24px; animation: drop .9s .3s cubic-bezier(.2,.8,.2,1) both">
+<div style="border: 2px dashed #8a7f68; padding: 44px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="font-family: Newsreader, serif; font-size: 28px">Drop your resume here</span>
+<span style="font-size: 14px; color: #565247">PDF or DOCX, up to 10 MB</span>
+<button onClick="{{ pickFile }}" style="min-height: 44px; padding: 0 20px; background: transparent; border: 1.5px solid #22242a; color: #22242a; font-size: 15px">Browse files</button>
+<sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+<span class="hand" style="font-size: 24px">alex-sample-resume.pdf, 84 KB</span>
+<button onClick="{{ removeFile }}" style="min-height: 44px; background: none; border: 0; text-decoration: underline; color: #22242a; font-size: 14px">Remove file</button>
+</sc-if>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px">How hard should the editor press?</legend>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ heats }}" as="h" hint-placeholder-count="3">
+<button onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" style="flex: 1; min-height: 48px; border: 1.5px solid #a5150d; background: {{ h.bg }}; color: {{ h.fg }}; font-size: 15px; font-weight: 600">{{ h.name }}</button>
+</sc-for>
+</div>
+</fieldset>
+<button onClick="{{ start }}" disabled="{{ noFile }}" style="min-height: 56px; border: 0; background: {{ ctaBg }}; color: #fff; font-family: Newsreader, serif; font-size: 22px">Hand it to the editor</button>
+<p style="margin: 0; font-size: 13px; color: #565247">Prototype: "Browse files" loads a made-up resume. Nothing is uploaded.</p>
+</section>
+
+<div style="flex: 0 1 260px; margin-top: 72px; background: #e8cf72; color: #2b2610; padding: 20px; transform: rotate(2deg); box-shadow: 0 14px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 10px">
+<label for="jd" style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px">Applying for something?</label>
+<span style="font-size: 13px; line-height: 1.5">Optional. Paste the job description and the editor checks your fit.</span>
+<textarea id="jd" rows="7" placeholder="Paste job description" style="resize: vertical; border: 0; border-bottom: 1.5px solid #6b5d20; background: transparent; font-family: inherit; font-size: 14px; color: #2b2610"></textarea>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isDesk }}" hint-placeholder-val="{{ false }}">
+<main style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px; padding: 8px 32px 64px">
+
+<sc-if value="{{ inked }}" hint-placeholder-val="{{ true }}">
+<article aria-label="Marked resume" style="position: relative; flex: 1 1 560px; max-width: 800px; background: #f1e9d6; color: #22242a; padding: 40px 36px; box-sizing: border-box; box-shadow: 0 30px 70px rgba(0,0,0,.65); font-family: Newsreader, serif; font-size: 17px; line-height: 1.55; animation: drop .8s ease both">
+<h2 style="margin: 0; font-size: 32px">Alex Sample</h2>
+<div style="font-size: 14px; color: #565247; margin-bottom: 24px">alex@example.com · Kuala Lumpur</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px">
+<div style="flex: 1 1 320px">
+<h3 style="margin: 0 0 6px; font-size: 14px; font-family: 'IBM Plex Sans', sans-serif">SUMMARY</h3>
+<p style="margin: 0">I am a <span style="position: relative; white-space: nowrap">hardworking, passionate team player<svg class="ink" aria-hidden="true" viewBox="0 0 100 30" preserveAspectRatio="none" style="position: absolute; left: -6%; top: -18%; width: 112%; height: 140%; overflow: visible"><path pathLength="1" d="M8 8 C30 -2 80 0 97 10 C106 22 70 31 40 29 C10 28 -4 20 5 9 C12 3 26 2 38 3" fill="none" stroke="#c4231b" stroke-width="1.2" style="animation-delay: .9s"></path></svg></span> looking for an opportunity to grow.</p>
+</div>
+<div class="hand" style="flex: 0 1 200px; font-size: 22px; line-height: 1.1; transform: rotate(-2deg); animation: write 1s 1.5s both">{{ n1 }}</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px">
+<div style="flex: 1 1 320px">
+<h3 style="margin: 0 0 6px; font-size: 14px; font-family: 'IBM Plex Sans', sans-serif">EXPERIENCE</h3>
+<div style="font-weight: 600">Web Developer Intern, Example Studio</div>
+<ul style="margin: 6px 0 0; padding-left: 20px">
+<li><span style="position: relative; display: inline-block">Worked on various projects and tasks.<svg class="ink" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; top: 40%; width: 100%; height: 10px"><path pathLength="1" d="M0 6 C25 3 55 8 100 3" fill="none" stroke="#c4231b" stroke-width="2" style="animation-delay: 2.5s"></path></svg></span></li>
+<li>Responsible for fixing bugs on the website.</li>
+<li>Helped the team with meetings.</li>
+</ul>
+</div>
+<div class="hand" style="flex: 0 1 200px; padding-top: 26px; font-size: 22px; line-height: 1.1; transform: rotate(1.5deg); animation: write 1s 3.1s both">{{ n2 }}</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px">
+<div style="flex: 1 1 320px">
+<h3 style="margin: 0 0 6px; font-size: 14px; font-family: 'IBM Plex Sans', sans-serif">SKILLS</h3>
+<p style="margin: 0">HTML, CSS, JavaScript, React, <span style="position: relative; white-space: nowrap">Microsoft Word, Internet<svg class="ink" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -4px; width: 100%; height: 10px"><path pathLength="1" d="M0 5 Q6 0 12 5 T25 5 T37 5 T50 5 T62 5 T75 5 T87 5 T100 5" fill="none" stroke="#c4231b" stroke-width="1.6" style="animation-delay: 4.1s"></path></svg></span></p>
+</div>
+<div class="hand" style="flex: 0 1 200px; font-size: 22px; line-height: 1.1; transform: rotate(-1deg); animation: write 1s 4.7s both">{{ n3 }}</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 320px">
+<h3 style="margin: 0 0 6px; font-size: 14px; font-family: 'IBM Plex Sans', sans-serif">EDUCATION</h3>
+<p style="margin: 0">BSc Software Engineering, Example University</p>
+</div>
+<div class="hand" style="flex: 0 1 200px; font-size: 22px; line-height: 1.1; animation: write .8s 5.5s both">No projects? A developer with nothing to show.</div>
+</div>
+
+<div style="display: flex; justify-content: flex-end; margin-top: 36px">
+<div role="img" aria-label="Score 48 out of 100, needs revision" style="border: 5px double #b3180f; color: #b3180f; padding: 10px 26px; text-align: center; font-family: 'IBM Plex Sans', sans-serif; animation: slam .5s 6.3s cubic-bezier(.5,0,.8,1) both">
+<div style="font-size: 54px; font-weight: 600; line-height: 1">48/100</div>
+<div style="font-size: 15px; font-weight: 600">NEEDS REVISION</div>
+</div>
+</div>
+</article>
+</sc-if>
+
+<aside style="flex: 1 1 360px; max-width: 460px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ isMarking }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; padding-top: 80px">
+<h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 400; font-style: italic; font-size: 34px">{{ status }}</h2>
+<span style="color: #bdb7a8; animation: blink 1.2s infinite">The ink is still wet.</span>
+<button onClick="{{ skip }}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; background: none; border: 1px solid #8c877a; color: #ece6d8">Skip to results</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResults }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<blockquote style="margin: 0; font-family: Newsreader, serif; font-style: italic; font-size: 28px; line-height: 1.3">"{{ roast }}"</blockquote>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #bdb7a8">An AI assessment, not a hiring decision. Your technical skills are a fair start; the evidence for them is missing.</p>
+<div role="group" aria-label="Roast heat" style="display: flex; gap: 8px">
+<sc-for list="{{ heats }}" as="h" hint-placeholder-count="3">
+<button onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" style="flex: 1; min-height: 44px; border: 1px solid #e0685f; background: {{ h.bg }}; color: {{ h.darkFg }}; font-size: 14px">{{ h.name }}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Report sections" style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #4a4a47">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 44px; padding: 0 12px; background: none; border: 0; border-bottom: 3px solid {{ t.line }}; color: #ece6d8; font-size: 14px">{{ t.name }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ tabFixes }}" hint-placeholder-val="{{ true }}">
+<ol style="margin: 0; padding-left: 20px; line-height: 1.6; display: flex; flex-direction: column; gap: 14px">
+<li><strong>Show what you built.</strong> Add 2 or 3 projects with your role and the result. This is the biggest gap.</li>
+<li><strong>Replace duties with outcomes.</strong> Say what changed because of your work.</li>
+<li><strong>Cut the adjectives.</strong> Open with your target role and strongest skills.</li>
+<li><strong>Trim the skills.</strong> Remove "Microsoft Word, Internet".</li>
+</ol>
+</sc-if>
+
+<sc-if value="{{ tabRewrites }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; line-height: 1.6">
+<div style="color: #bdb7a8; text-decoration: line-through">Worked on various projects and tasks.</div>
+<div style="font-family: Newsreader, serif; font-size: 21px">Built [feature] for [project] using [tools], which [result].</div>
+<div style="font-size: 14px; color: #bdb7a8">It names the work and its effect. Fill in only what really happened.</div>
+<button onClick="{{ copy }}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; background: #ece6d8; border: 0; color: #14161a">{{ copyLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ tabJob }}" hint-placeholder-val="{{ false }}">
+<div style="line-height: 1.7">
+<p style="margin: 0 0 12px">Example match against a made-up "Junior React Developer" post.</p>
+<p style="margin: 0"><strong>Found:</strong> React, JavaScript, HTML, CSS</p>
+<p style="margin: 0"><strong>Not found:</strong> Git, REST APIs, testing</p>
+<p style="margin: 12px 0 0; font-size: 14px; color: #bdb7a8">Add a missing skill only if you actually have it.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ tabScores }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ scores }}" as="s" hint-placeholder-count="7">
+<details style="border-bottom: 1px solid #38383a">
+<summary style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer"><span>{{ s.name }}</span><span style="font-weight: 600">{{ s.score }}</span></summary>
+<div style="height: 4px; background: #38383a"><div style="height: 4px; width: {{ s.width }}; background: #e9b96e"></div></div>
+<p style="margin: 8px 0 12px; font-size: 14px; line-height: 1.5; color: #bdb7a8">{{ s.note }}</p>
+</details>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ download }}" style="min-height: 48px; padding: 0 20px; background: #b3180f; border: 0; color: #fff; font-size: 15px; font-weight: 600">Download PDF report</button>
+<button onClick="{{ replay }}" style="min-height: 48px; padding: 0 16px; background: none; border: 1px solid #8c877a; color: #ece6d8">Replay marking</button>
+<button onClick="{{ goHome }}" style="min-height: 48px; padding: 0 16px; background: none; border: 1px solid #8c877a; color: #ece6d8">Roast another</button>
+</div>
+<sc-if value="{{ downloaded }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; font-size: 14px">In the finished app this saves the marked-up report as a PDF.</p>
+</sc-if>
+</div>
+</sc-if>
+</aside>
+</main>
+</sc-if>
+
+<sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+<main style="position: relative; max-width: 960px; margin: 0 auto; padding: 32px 40px 80px">
+<h1 style="margin: 0 0 8px; font-family: Newsreader, serif; font-weight: 400; font-size: 48px">The filing drawer</h1>
+<p style="margin: 0 0 32px; color: #bdb7a8">Sample entries. Each draft is kept so you can watch the score climb.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<sc-for list="{{ reports }}" as="r" hint-placeholder-count="3">
+<div style="flex: 1 1 240px; background: #f1e9d6; color: #22242a; padding: 24px; min-height: 280px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: 0 20px 44px rgba(0,0,0,.6); transform: rotate({{ r.tilt }})">
+<div>
+<div style="font-family: Newsreader, serif; font-size: 22px">{{ r.file }}</div>
+<div style="font-size: 14px; color: #565247">{{ r.date }}</div>
+</div>
+<div class="hand" style="font-size: 72px; line-height: 1">{{ r.score }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ open }}" style="min-height: 44px; padding: 0 14px; background: #22242a; color: #fff; border: 0">Open</button>
+<button onClick="{{ download }}" style="min-height: 44px; padding: 0 14px; background: none; border: 1px solid #22242a; color: #22242a">PDF</button>
+<button onClick="{{ r.remove }}" style="min-height: 44px; padding: 0 14px; background: none; border: 0; text-decoration: underline; color: #a5150d">Delete</button>
+</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ downloaded }}" hint-placeholder-val="{{ false }}">
+<p role="status">In the finished app this saves the marked-up report as a PDF.</p>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ signOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Sign in" style="position: absolute; top: 80px; right: 40px; width: 300px; max-width: calc(100% - 80px); background: #f1e9d6; color: #22242a; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.7); display: flex; flex-direction: column; gap: 10px">
+<label for="em" style="font-size: 14px">Email</label>
+<input id="em" type="email" style="min-height: 44px; border: 1px solid #565247; background: #fff; padding: 0 10px">
+<label for="pw" style="font-size: 14px">Password</label>
+<input id="pw" type="password" style="min-height: 44px; border: 1px solid #565247; background: #fff; padding: 0 10px">
+<p style="margin: 0; font-size: 13px">Preview only: sign-in and registration work in the finished app.</p>
+<button onClick="{{ toggleSign }}" style="min-height: 44px; background: #22242a; color: #fff; border: 0">Close</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["home","results","reports"],"default":"home"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  state = { screen: null, heat: 'Medium', file: false, tab: 'Fixes', inked: true, status: 0, sign: false, copied: false, downloaded: false, removed: [] };
+  timers = [];
+  componentWillUnmount() { this.clear(); }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; }
+  go(screen) { this.clear(); this.setState({ screen, sign: false, downloaded: false, inked: true }); }
+  run() {
+    this.clear();
+    this.setState({ screen: 'marking', status: 0, inked: true, downloaded: false });
+    [1, 2, 3].forEach((i) => this.timers.push(setTimeout(() => this.setState({ status: i }), i * 1700)));
+    this.timers.push(setTimeout(() => this.setState({ screen: 'results' }), 6800));
+  }
+  renderVals() {
+    const s = this.state;
+    const screen = s.screen ?? this.props.start ?? 'home';
+    const copy = {
+      Mild: ['Lovely qualities. Can we show them instead?', 'Which projects? Tell us one.', 'These two can safely go.', 'There is good work in here. Your bullet points just have not introduced it yet.'],
+      Medium: ['Everyone says this. Prove it.', 'Various? Tasks? This says nothing.', 'In this decade, we assume it.', 'Your experience is doing the work, but your bullet points are keeping it a secret.'],
+      Savage: ['Three adjectives, zero evidence.', 'This line could describe a houseplant.', '"Internet." Bold of you.', 'This resume reports that you attended work. What happened there remains classified.']
+    }[s.heat];
+    const heats = ['Mild', 'Medium', 'Savage'].map((name) => {
+      const on = s.heat === name;
+      return { name, on, bg: on ? '#a5150d' : 'transparent', fg: on ? '#fff' : '#22242a', darkFg: on ? '#fff' : '#ece6d8', pick: () => this.setState({ heat: name }) };
+    });
+    const tabs = ['Fixes', 'Rewrites', 'Job match', 'Scores'].map((name) => ({ name, on: s.tab === name, line: s.tab === name ? '#e9b96e' : 'transparent', pick: () => this.setState({ tab: name }) }));
+    const scores = [
+      ['Professional summary', 35, 'Adjectives without evidence or a target role.'],
+      ['Experience and achievements', 32, 'Duties are listed, outcomes are not.'],
+      ['Skills', 58, 'Relevant stack, diluted by basic items.'],
+      ['Education and certifications', 65, 'Clear, but no dates.'],
+      ['Grammar and spelling', 88, 'No obvious errors.'],
+      ['ATS compatibility', 60, 'Estimated from text: standard headings, few job keywords.'],
+      ['Readability', 55, 'Judged from text only. Visual layout is not assessed.']
+    ].map(([name, score, note]) => ({ name, score, note, width: score + '%' }));
+    const reports = [['draft-1.pdf', '2 Dec 2026', 48, '-1.5deg'], ['draft-2.pdf', '5 Dec 2026', 63, '1deg'], ['draft-3.docx', '8 Dec 2026', 74, '-0.5deg']]
+      .filter(([file]) => !s.removed.includes(file))
+      .map(([file, date, score, tilt]) => ({ file, date, score, tilt, remove: () => this.setState((p) => ({ removed: [...p.removed, file] })) }));
+    return {
+      isHome: screen === 'home', isMarking: screen === 'marking', isResults: screen === 'results', isDesk: screen === 'marking' || screen === 'results', isReports: screen === 'reports',
+      heats, tabs, scores, reports, n1: copy[0], n2: copy[1], n3: copy[2], roast: copy[3],
+      hasFile: s.file, noFile: !s.file, ctaBg: s.file ? '#b3180f' : '#6f6a5e',
+      pickFile: () => this.setState({ file: true }), removeFile: () => this.setState({ file: false }),
+      start: () => this.run(), skip: () => this.go('results'),
+      goHome: () => this.go('home'), goReports: () => this.go('reports'), open: () => this.go('results'),
+      status: ['Reading your resume...', 'Checking your achievements...', 'Looking for evidence...', 'Preparing your reality check...'][s.status],
+      inked: s.inked,
+      replay: () => { this.setState({ inked: false }); this.timers.push(setTimeout(() => this.setState({ inked: true }), 60)); },
+      tabFixes: s.tab === 'Fixes', tabRewrites: s.tab === 'Rewrites', tabJob: s.tab === 'Job match', tabScores: s.tab === 'Scores',
+      copy: () => { try { navigator.clipboard.writeText('Built [feature] for [project] using [tools], which [result].').then(() => this.setState({ copied: true }), () => {}); } catch (e) {} },
+      copyLabel: s.copied ? 'Copied' : 'Copy sentence',
+      download: () => this.setState({ downloaded: true }), downloaded: s.downloaded,
+      signOpen: s.sign, toggleSign: () => this.setState((p) => ({ sign: !p.sign }))
+    };
+  }
+}
+</script>
+</body>
+</html>
