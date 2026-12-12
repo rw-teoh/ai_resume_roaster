@@ -50,6 +50,7 @@ export default async function proxy(request, response) {
   headers.delete("connection");
   headers.delete("transfer-encoding");
   headers.set("x-api-proxy-secret", proxySecret);
+  headers.set("accept-encoding", "identity");
 
   try {
     const hasBody = !["GET", "HEAD"].includes(request.method);
@@ -63,7 +64,7 @@ export default async function proxy(request, response) {
 
     response.statusCode = upstream.status;
     for (const [name, value] of upstream.headers) {
-      if (["connection", "transfer-encoding", "content-length", "set-cookie"].includes(name.toLowerCase())) continue;
+      if (["connection", "transfer-encoding", "content-length", "content-encoding", "set-cookie"].includes(name.toLowerCase())) continue;
       response.setHeader(name, value);
     }
     const cookies = upstream.headers.getSetCookie?.();
