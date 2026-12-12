@@ -212,7 +212,7 @@ export default function Auth({ mode }) {
           <small>Used for your account profile; it is not sent to the AI provider.</small>
           <label htmlFor="auth-email">Email</label>
           <input id="auth-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} onBlur={() => setEmail((value) => value.trim().toLowerCase())} />
-          <small>Used for sign-in. We check its format and mail domain, but do not confirm mailbox ownership.</small>
+          <small>Used for sign-in.</small>
           {emailSuggestion && (
             <p className="auth-hint" role="status">
               Did you mean <strong>{emailSuggestion}</strong>? You can use that address or continue with the one entered.

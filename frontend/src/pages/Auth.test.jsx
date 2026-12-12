@@ -64,7 +64,7 @@ it("claims the saved guest report after sign-in", async () => {
   );
   const user = userEvent.setup();
   expect(screen.queryByRole("link", { name: /password reset|forgot password/i })).toBeNull();
-  expect(screen.getByText(/Password reset is unavailable until email delivery is configured/u)).toBeTruthy();
+  expect(screen.getByText(/Password reset is temporarily unavailable/u)).toBeTruthy();
   await user.type(screen.getByLabelText("Email"), "reader@example.test");
   await user.type(screen.getByLabelText("Password"), "A-strong-password-77");
   fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
