@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume Roaster Night Desk</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="prototype-state" content="home"></head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0e1116}
+a{color:#e9d9b4}a:hover{color:#fff}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+@keyframes lampOn{0%{opacity:0}12%{opacity:.7}18%{opacity:.15}30%{opacity:1}36%{opacity:.5}48%,100%{opacity:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-4deg) scale(1.05)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes slam{0%{opacity:0;transform:scale(2.8) rotate(-22deg)}60%{opacity:1;transform:scale(.92) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-9deg)}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translate(3px,4px)}60%{transform:translate(-2px,-1px)}}
+@keyframes blink{50%{opacity:.25}}
+.ink path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+.hand{font-family:Caveat,cursive;color:#b3180f;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
+
+<div style="position: relative; min-height: 960px; overflow: hidden; background: #0e1116; color: #ece6d8; font-family: 'IBM Plex Sans', sans-serif">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 760px 700px at 42% 30%, rgba(255,205,130,.26), rgba(255,190,110,.08) 55%, rgba(0,0,0,0) 75%); animation: lampOn 1.6s linear both"></div>
+
+<header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 40px">
+<button style="background: none; border: 0; color: #ece6d8; min-height: 44px; padding: 0; font-family: Newsreader, serif; font-size: 22px; font-style: italic">AI Resume Roaster</button>
+<nav style="display: flex; gap: 8px">
+<button style="background: none; border: 0; color: #ece6d8; min-height: 44px; padding: 0 14px; font-size: 15px">New roast</button>
+<button style="background: none; border: 0; color: #ece6d8; min-height: 44px; padding: 0 14px; font-size: 15px">My reports</button>
+<button style="background: none; border: 1px solid #8c877a; border-radius: 2px; color: #ece6d8; min-height: 44px; padding: 0 18px; font-size: 15px">Sign in</button>
+</nav>
+</header>
+
+
+<main style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 56px; padding: 24px 40px 64px">
+<div style="flex: 0 1 300px; padding-top: 48px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: Newsreader, serif; font-weight: 400; font-size: 54px; line-height: 1.05">The editor is still up.</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #bdb7a8">Leave your resume under the lamp. It comes back covered in red ink, with every correction explained.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #bdb7a8">2 free roasts a day. No account needed.</p>
+</div>
+
+<section aria-label="Your resume" style="flex: 0 1 440px; background: #f1e9d6; color: #22242a; padding: 40px; min-height: 560px; box-sizing: border-box; box-shadow: 0 30px 70px rgba(0,0,0,.65); display: flex; flex-direction: column; gap: 24px; animation: drop .9s .3s cubic-bezier(.2,.8,.2,1) both">
+<div style="border: 2px dashed #8a7f68; padding: 44px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="font-family: Newsreader, serif; font-size: 28px">Drop your resume here</span>
+<span style="font-size: 14px; color: #565247">PDF or DOCX, up to 10 MB</span>
+<button style="min-height: 44px; padding: 0 20px; background: transparent; border: 1.5px solid #22242a; color: #22242a; font-size: 15px">Browse files</button>
+
+</div>
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px">How hard should the editor press?</legend>
+<div style="display: flex; gap: 8px">
+
+<button aria-pressed="false" style="flex: 1; min-height: 48px; border: 1.5px solid #a5150d; background: transparent; color: #22242a; font-size: 15px; font-weight: 600">Mild</button>
+
+<button aria-pressed="true" style="flex: 1; min-height: 48px; border: 1.5px solid #a5150d; background: #a5150d; color: #fff; font-size: 15px; font-weight: 600">Medium</button>
+
+<button aria-pressed="false" style="flex: 1; min-height: 48px; border: 1.5px solid #a5150d; background: transparent; color: #22242a; font-size: 15px; font-weight: 600">Savage</button>
+
+</div>
+</fieldset>
+<button disabled style="min-height: 56px; border: 0; background: #6f6a5e; color: #fff; font-family: Newsreader, serif; font-size: 22px">Hand it to the editor</button>
+<p style="margin: 0; font-size: 13px; color: #565247">Prototype: "Browse files" loads a made-up resume. Nothing is uploaded.</p>
+</section>
+
+<div style="flex: 0 1 260px; margin-top: 72px; background: #e8cf72; color: #2b2610; padding: 20px; transform: rotate(2deg); box-shadow: 0 14px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 10px">
+<label for="jd" style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px">Applying for something?</label>
+<span style="font-size: 13px; line-height: 1.5">Optional. Paste the job description and the editor checks your fit.</span>
+<textarea id="jd" rows="7" placeholder="Paste job description" style="resize: vertical; border: 0; border-bottom: 1.5px solid #6b5d20; background: transparent; font-family: inherit; font-size: 14px; color: #2b2610"></textarea>
+</div>
+</main>
+
+
+
+
+
+
+
+</div>
+
+
+</body>
+</html>

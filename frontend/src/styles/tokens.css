@@ -1,0 +1,24 @@
+:root {
+  /* Shared stacking scale: page (10) < dialogs/menus (20) < header (30). */
+  --z-background: 0;
+  --z-page: 10;
+  --z-dialog: 20;
+  --z-header: 30;
+  --night: #0e1116;
+  --ink-light: #ece6d8;
+  --muted-light: #bdb7a8;
+  --line-dark: #8c877a;
+  --paper: #f1e9d6;
+  --paper-ink: #22242a;
+  --paper-muted: #565247;
+  --paper-rule: #8a7f68;
+  --red: #b3180f;
+  --red-deep: #a5150d;
+  --red-pen: #c4231b;
+  --red-hot: #e0685f;
+  --sticky: #e8cf72;
+  --sticky-ink: #2b2610;
+  --amber: #e9b96e;
+  --focus: #ffd27a;
+  --disabled: #6f6a5e;
+}
